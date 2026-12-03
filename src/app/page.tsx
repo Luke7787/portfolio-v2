@@ -646,7 +646,7 @@ export default function Page() {
                     as: "p",
                     text: "Full Stack Engineer passionate about building web and mobile applications. Always eager to take on new challenges and grow my skills.",
                     className:
-                      "mt-5 cursor-default max-w-[320px] sm:max-w-sm text-[1rem] sm:text-[1.05rem] font-medium leading-[1.6] tracking-[0.03em] text-white/80 text-justify -translate-y-30",
+                      "mt-5 cursor-default max-w-[320px] sm:max-w-sm text-[1.125rem] font-medium leading-[1.75] tracking-[0.03em] text-white/80 text-justify -translate-y-30",
                   },
                 ]}
               />
@@ -680,7 +680,7 @@ export default function Page() {
                     as: "p",
                     text: "Full Stack Engineer passionate about building web and mobile applications. Always eager to take on new challenges and grow my skills.",
                     className:
-                      "mt-5 cursor-default md:max-w-md md:text-[1.125rem] font-medium md:leading-[1.75] tracking-[0.03em] text-white/80 text-justify md:translate-x-19 md:-translate-y-13",
+                      "mt-5 cursor-default md:max-w-md text-[1.125rem] font-medium md:leading-[1.75] tracking-[0.03em] text-white/80 text-justify md:translate-x-19 md:-translate-y-13",
                   },
                 ]}
               />
@@ -780,7 +780,7 @@ export default function Page() {
                 {
                   as: "custom",
                   className:
-                    "mt-4 w-fit max-w-full mx-auto space-y-2 text-left text-[1rem] font-medium leading-[1.6] tracking-[0.03em] md:mx-0 md:w-auto md:text-inherit md:translate-x-19 md:-translate-y-2.25 -translate-y-22",
+                    "mt-4 w-fit max-w-full mx-auto space-y-2 text-left text-[1.125rem] font-medium leading-[1.75] tracking-[0.03em] md:mx-0 md:w-auto md:text-[1.125rem] md:translate-x-19 md:-translate-y-2.25 -translate-y-22",
                   content: (
                     <motion.div
                       className="space-y-2"
