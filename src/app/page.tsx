@@ -10,7 +10,6 @@ import Image from "next/image";
 import {
   motion,
   useInView,
-  useReducedMotion,
   AnimatePresence,
 } from "framer-motion";
 import {
@@ -51,6 +50,7 @@ import ScrollRevealCard from "@/components/effects/ScrollRevealCard";
 import VantaBirdsBackground from "@/components/effects/VantaBirdsBackground";
 import { useMobileProjectSequentialGate } from "@/hooks/useMobileProjectSequentialGate";
 
+/*
 const INTRO_BASE_VIEWPORT_WIDTH = 1440;
 const INTRO_BASE_SLICE_COUNT = 10;
 const INTRO_SLICE_WIDTH = INTRO_BASE_VIEWPORT_WIDTH / INTRO_BASE_SLICE_COUNT;
@@ -119,6 +119,7 @@ function OpeningReveal() {
     </div>
   );
 }
+*/
 
 // Skills: best icon per tech from react-icons only (Si = Simple Icons, Fa = Font Awesome, Tb = Tabler).
 type IconComponent = (props: {
@@ -649,7 +650,7 @@ export default function Page() {
   return (
     <main className="relative">
       <CustomCursor />
-      <OpeningReveal />
+      {/* <OpeningReveal /> */}
       <NavBar />
 
       {/* HOME */}
