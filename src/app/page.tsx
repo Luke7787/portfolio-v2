@@ -420,6 +420,7 @@ function Slideshow({
   );
 }
 
+/*
 function CustomCursor() {
   const cursorRef = useRef<HTMLDivElement>(null);
 
@@ -456,6 +457,7 @@ function CustomCursor() {
 
   return <div ref={cursorRef} className="custom-cursor" aria-hidden="true" />;
 }
+*/
 
 export default function Page() {
   const [birdsVisible, setBirdsVisible] = useState(false);
@@ -649,7 +651,7 @@ export default function Page() {
 
   return (
     <main className="relative">
-      <CustomCursor />
+      {/* <CustomCursor /> */}
       {/* <OpeningReveal /> */}
       <NavBar />
 
