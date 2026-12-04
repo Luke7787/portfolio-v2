@@ -822,7 +822,7 @@ export default function Page() {
                   target: "_blank",
                   rel: "noopener noreferrer",
                   className:
-                    "block mt-1 md:mt-4 text-[1.125rem] font-medium text-[#1E90FF] hover:underline transition-colors duration-200 -translate-y-25 md:translate-x-19 md:-translate-y-10 cursor-pointer",
+                    "resume-link block mt-1 md:mt-4 text-[1.125rem] font-medium text-[#1E90FF] hover:underline transition-colors duration-200 -translate-y-25 md:translate-x-19 md:-translate-y-10 cursor-pointer",
                 },
                 {
                   as: "custom",

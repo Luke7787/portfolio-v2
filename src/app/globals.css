@@ -40,6 +40,41 @@ body {
 }
 */
 
+@media (min-width: 768px) and (hover: hover) {
+  .resume-link {
+    position: relative;
+    padding-bottom: 2px;
+    text-decoration: none;
+  }
+
+  .resume-link::after {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 12px;
+    height: 2px;
+    background-color: #1e90ff;
+    content: "";
+    transition: width 300ms ease-out;
+  }
+
+  .resume-link:hover,
+  .resume-link:focus-visible {
+    text-decoration: none;
+  }
+
+  .resume-link:hover::after,
+  .resume-link:focus-visible::after {
+    width: 100%;
+  }
+}
+
+@media (min-width: 768px) and (hover: hover) and (prefers-reduced-motion: reduce) {
+  .resume-link::after {
+    transition: none;
+  }
+}
+
 @keyframes slideIn {
   from {
     transform: translateX(-100%);
