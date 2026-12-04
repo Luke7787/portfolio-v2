@@ -419,6 +419,43 @@ function Slideshow({
   );
 }
 
+function CustomCursor() {
+  const cursorRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!cursorRef.current) return;
+
+    const cursor = cursorRef.current;
+    const root = document.documentElement;
+
+    const moveCursor = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse" && event.pointerType !== "pen") {
+        root.classList.remove("custom-cursor-enabled");
+        cursor.style.opacity = "0";
+        return;
+      }
+
+      root.classList.add("custom-cursor-enabled");
+      cursor.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
+      cursor.style.opacity = "1";
+    };
+    const hideCursor = () => {
+      cursor.style.opacity = "0";
+    };
+
+    window.addEventListener("pointermove", moveCursor);
+    document.addEventListener("mouseleave", hideCursor);
+
+    return () => {
+      window.removeEventListener("pointermove", moveCursor);
+      document.removeEventListener("mouseleave", hideCursor);
+      root.classList.remove("custom-cursor-enabled");
+    };
+  }, []);
+
+  return <div ref={cursorRef} className="custom-cursor" aria-hidden="true" />;
+}
+
 export default function Page() {
   const [birdsVisible, setBirdsVisible] = useState(false);
   const [contactBirdsVisible, setContactBirdsVisible] = useState(false);
@@ -611,6 +648,7 @@ export default function Page() {
 
   return (
     <main className="relative">
+      <CustomCursor />
       <OpeningReveal />
       <NavBar />
 
