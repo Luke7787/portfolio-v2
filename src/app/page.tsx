@@ -7,7 +7,12 @@ import {
   useCallback,
 } from "react";
 import Image from "next/image";
-import { motion, useInView, AnimatePresence } from "framer-motion";
+import {
+  motion,
+  useInView,
+  useReducedMotion,
+  AnimatePresence,
+} from "framer-motion";
 import {
   SiTypescript,
   SiJavascript,
@@ -45,6 +50,75 @@ import ScrollRevealBlock from "@/components/effects/ScrollRevealBlock";
 import ScrollRevealCard from "@/components/effects/ScrollRevealCard";
 import VantaBirdsBackground from "@/components/effects/VantaBirdsBackground";
 import { useMobileProjectSequentialGate } from "@/hooks/useMobileProjectSequentialGate";
+
+const INTRO_BASE_VIEWPORT_WIDTH = 1440;
+const INTRO_BASE_SLICE_COUNT = 10;
+const INTRO_SLICE_WIDTH = INTRO_BASE_VIEWPORT_WIDTH / INTRO_BASE_SLICE_COUNT;
+
+function OpeningReveal() {
+  const [isComplete, setIsComplete] = useState(false);
+  const [sliceLayout, setSliceLayout] = useState({
+    count: INTRO_BASE_SLICE_COUNT,
+    width: INTRO_SLICE_WIDTH,
+  });
+  const prefersReducedMotion = useReducedMotion();
+
+  useLayoutEffect(() => {
+    const updateSliceCount = () => {
+      const viewportWidth = Math.max(
+        1,
+        document.documentElement.clientWidth,
+      );
+      const count = Math.max(
+        1,
+        Math.round(viewportWidth / INTRO_SLICE_WIDTH),
+      );
+      setSliceLayout({
+        count,
+        width: viewportWidth / count,
+      });
+    };
+
+    updateSliceCount();
+    window.addEventListener("resize", updateSliceCount);
+
+    return () => window.removeEventListener("resize", updateSliceCount);
+  }, []);
+
+  if (isComplete || prefersReducedMotion) return null;
+
+  return (
+    <div
+      aria-hidden="true"
+      className="fixed inset-0 z-[2147483647] flex overflow-hidden"
+      style={{ isolation: "isolate", pointerEvents: "none" }}
+    >
+      {Array.from({ length: sliceLayout.count }, (_, index) => (
+        <motion.div
+          key={index}
+          initial={{ y: "0%" }}
+          animate={{ y: "-100%" }}
+          transition={{
+            type: "spring",
+            duration: 1.5,
+            bounce: 0,
+            delay: index * 0.1,
+          }}
+          onAnimationComplete={() => {
+            if (index === sliceLayout.count - 1) setIsComplete(true);
+          }}
+          className="h-full shrink-0 bg-black"
+          style={{
+            width: sliceLayout.width,
+            flex: `0 0 ${sliceLayout.width}px`,
+            willChange: "transform",
+            backfaceVisibility: "hidden",
+          }}
+        />
+      ))}
+    </div>
+  );
+}
 
 // Skills: best icon per tech from react-icons only (Si = Simple Icons, Fa = Font Awesome, Tb = Tabler).
 type IconComponent = (props: {
@@ -537,6 +611,7 @@ export default function Page() {
 
   return (
     <main className="relative">
+      <OpeningReveal />
       <NavBar />
 
       {/* HOME */}
